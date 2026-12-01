@@ -77,6 +77,23 @@ const modeInstance = {
     'cornerstone.windowLevelPresets': { $set: { CT: PRESETS_TC } },
     // Sin fecha ni descripción (texto libre del equipo) sobre la imagen; quedan ventana y corte.
     'viewportOverlay.topLeft': { $set: [] },
+    // "Corte 10 de 27": el número de instancia del DICOM confunde con el orden del corte.
+    'viewportOverlay.bottomRight': {
+      $set: [
+        {
+          id: 'Corte',
+          inheritsFrom: 'ohif.overlayItem',
+          label: '',
+          title: 'Corte',
+          contentF: ({ imageSliceData }: any) =>
+            imageSliceData?.numberOfSlices > 0
+              ? `Corte ${imageSliceData.imageIndex + 1} de ${imageSliceData.numberOfSlices}`
+              : null,
+        },
+      ],
+    },
+    // Sin deshacer/rehacer ni paciente en el encabezado.
+    'ohif.headerRightSide': { $set: { items: [] } },
     // Solo el estudio que se informa: sin otros estudios del paciente en el panel.
     'studyBrowser.studyMode': { $set: 'primary' },
   },
@@ -89,6 +106,20 @@ const modeInstance = {
   onModeEnter(parametros: Parametros): void {
     const { servicesManager, extensionManager } = parametros;
     const { toolbarService, measurementService } = servicesManager.services;
+    i18n.addResourceBundle(
+      'es',
+      'WindowLevelActionMenu',
+      {
+        'Back to Display Options': 'Volver',
+        Grayscale: 'Escala de grises',
+        'Modality Window Presets': 'Ventanas',
+        'Display Color bar': 'Mostrar barra de color',
+        'Color LUT': 'Escala de color',
+        'Preview in viewport': 'Vista previa',
+      },
+      true,
+      true
+    );
     i18n.changeLanguage('es');
     measurementService.clearMeasurements();
     crearToolGroups(parametros);

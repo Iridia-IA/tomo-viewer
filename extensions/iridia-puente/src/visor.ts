@@ -16,6 +16,7 @@ export type DisplaySet = {
   isReconstructable?: boolean;
   unsupported?: boolean;
   madeInClient?: boolean;
+  instances?: { BodyPartExamined?: string; StudyDescription?: string; ProtocolName?: string }[];
 };
 
 type Suscribible = {
@@ -60,6 +61,9 @@ const PROTOCOLOS: Record<Layout, string> = {
   mpr: 'mpr',
   '3d': 'mprAnd3DVolumeViewport',
 };
+
+const CABEZA =
+  /head|brain|skull|face|neck|orbit|sinus|cabeza|cerebro|craneo|cráneo|encefalo|encéfalo|cuello/i;
 
 const NO_IMAGEN = ['SEG', 'SR', 'RTSTRUCT', 'RTPLAN', 'RTDOSE', 'PR', 'KO', 'SM', 'ECG', 'DOC'];
 
@@ -124,6 +128,16 @@ export class Visor {
       cortes: ds.numImageFrames ?? 0,
       esVolumen: ds.isReconstructable === true,
     }));
+  }
+
+  /** Cabeza o cuello en cualquier serie: ahí no se hace 3D (TCIA prohíbe reconstruir caras). */
+  private esCabeza(): boolean {
+    return this.displaySets().some(ds => {
+      const i = ds.instances?.[0];
+      return CABEZA.test(
+        [i?.BodyPartExamined, i?.StudyDescription, i?.ProtocolName, ds.SeriesDescription].join(' ')
+      );
+    });
   }
 
   private layout(): Layout {
@@ -289,6 +303,9 @@ export class Visor {
 
   private async cambiarLayout(tipo: Layout): Promise<void> {
     const { displaySet } = this.exigirVista();
+    if (tipo === '3d' && this.esCabeza()) {
+      throw new ErrorPuente('no_soportado', 'Sin 3D en estudios de cabeza');
+    }
     if (this.layout() === tipo) {
       return;
     }
