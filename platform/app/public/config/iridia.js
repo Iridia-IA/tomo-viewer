@@ -5,6 +5,8 @@ window.config = {
   name: 'config/iridia.js',
   routerBasename: '/api/modules/visor/ohif',
   showStudyList: false,
+  // Sin nombre, ID ni sexo del paciente en el encabezado.
+  showPatientInfo: 'disabled',
   extensions: [],
   modes: ['@iridia/mode-informe'],
   // Vacío = solo el mismo origen. Si se lista alguno, reemplaza al mismo origen.

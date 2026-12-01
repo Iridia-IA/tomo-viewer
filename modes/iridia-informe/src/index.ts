@@ -75,6 +75,8 @@ const modeInstance = {
 
   modeCustomizations: {
     'cornerstone.windowLevelPresets': { $set: { CT: PRESETS_TC } },
+    // Sin fecha ni descripción (texto libre del equipo) sobre la imagen; quedan ventana y corte.
+    'viewportOverlay.topLeft': { $set: [] },
     // Solo el estudio que se informa: sin otros estudios del paciente en el panel.
     'studyBrowser.studyMode': { $set: 'primary' },
   },
@@ -127,6 +129,7 @@ const modeInstance = {
         id: ohif.layout,
         props: {
           leftPanels: [ohif.thumbnailList],
+          leftPanelClosed: true,
           leftPanelResizable: true,
           rightPanels: [],
           rightPanelClosed: true,
