@@ -1,0 +1,43 @@
+{
+  "name": "@iridia/extension-puente",
+  "version": "3.14.0-beta.122",
+  "description": "Puente postMessage entre la app de informes y OHIF",
+  "license": "MIT",
+  "keywords": [
+    "ohif-extension"
+  ],
+  "main": "dist/index.umd.js",
+  "module": "src/index.tsx",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "src",
+    "public",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.umd.js",
+    "module": "dist/index.umd.js"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development rspack build --config .rspack/rspack.prod.js --watch",
+    "build": "cross-env NODE_ENV=production rspack build --config .rspack/rspack.prod.js",
+    "build:package": "pnpm run build",
+    "test:unit:ci": "jest --ci --runInBand",
+    "visor:dev": "cross-env APP_CONFIG=config/iridia.js PUBLIC_URL=/api/modules/visor/ohif/ NODE_ENV=development OHIF_OPEN=false PROXY_TARGET=/api/modules/visor/dicom-web PROXY_DOMAIN=http://127.0.0.1:8042 PROXY_PATH_REWRITE_FROM=/api/modules/visor/dicom-web PROXY_PATH_REWRITE_TO=/dicom-web pnpm --filter @ohif/app exec rsbuild dev --config ../../rsbuild.config.ts --config-loader jiti",
+    "visor:build": "cross-env APP_CONFIG=config/iridia.js PUBLIC_URL=/api/modules/visor/ohif/ NODE_ENV=production QUICK_BUILD=true NODE_OPTIONS=--max-old-space-size=4096 pnpm --filter @ohif/app exec rsbuild build --config ../../rsbuild.config.ts --config-loader jiti",
+    "visor:servir": "node e2e/servidor.mjs",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts"
+  },
+  "peerDependencies": {
+    "@cornerstonejs/core": "5.24.0",
+    "@ohif/core": "workspace:*"
+  },
+  "devDependencies": {
+    "cross-env": "7.0.3"
+  },
+  "private": true
+}

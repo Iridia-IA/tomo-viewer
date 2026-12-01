@@ -53,6 +53,10 @@
     },
     {
       "packageName": "@ohif/extension-ultrasound-pleura-bline"
+    },
+    {
+      "packageName": "@iridia/extension-puente",
+      "default": false
     }
   ],
   "modes": [
@@ -84,6 +88,10 @@
     },
     {
       "packageName": "@ohif/mode-ultrasound-pleura-bline"
+    },
+    {
+      "packageName": "@iridia/mode-informe",
+      "default": false
     }
   ],
   "public": [

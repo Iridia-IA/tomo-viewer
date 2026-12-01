@@ -943,6 +943,19 @@ importers:
         specifier: 7.0.3
         version: 7.0.3
 
+  extensions/iridia-puente:
+    dependencies:
+      '@cornerstonejs/core':
+        specifier: 5.24.0
+        version: 5.24.0(@cornerstonejs/metadata@5.24.0)(@cornerstonejs/utils@5.24.0)(autoprefixer@10.4.27(postcss@8.5.26))(wslink@2.5.0)
+      '@ohif/core':
+        specifier: workspace:*
+        version: link:../../platform/core
+    devDependencies:
+      cross-env:
+        specifier: 7.0.3
+        version: 7.0.3
+
   extensions/measurement-tracking:
     dependencies:
       '@babel/runtime':
@@ -1264,6 +1277,28 @@ importers:
       webpack-merge:
         specifier: 5.10.0
         version: 5.10.0
+
+  modes/iridia-informe:
+    dependencies:
+      '@iridia/extension-puente':
+        specifier: workspace:*
+        version: link:../../extensions/iridia-puente
+      '@ohif/core':
+        specifier: workspace:*
+        version: link:../../platform/core
+      '@ohif/extension-cornerstone':
+        specifier: workspace:*
+        version: link:../../extensions/cornerstone
+      '@ohif/extension-default':
+        specifier: workspace:*
+        version: link:../../extensions/default
+      i18next:
+        specifier: 19.9.2
+        version: 19.9.2
+    devDependencies:
+      cross-env:
+        specifier: 7.0.3
+        version: 7.0.3
 
   modes/longitudinal:
     dependencies:

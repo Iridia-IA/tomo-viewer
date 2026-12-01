@@ -1,0 +1,41 @@
+{
+  "name": "@iridia/mode-informe",
+  "version": "3.14.0-beta.122",
+  "description": "Modo de informe de tomografía",
+  "license": "MIT",
+  "keywords": [
+    "ohif-mode"
+  ],
+  "main": "dist/index.umd.js",
+  "module": "src/index.ts",
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "dist",
+    "src",
+    "public",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.umd.js",
+    "module": "dist/index.umd.js"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development rspack build --config .rspack/rspack.prod.js --watch",
+    "build": "cross-env NODE_ENV=production rspack build --config .rspack/rspack.prod.js",
+    "build:package": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@ohif/core": "workspace:*",
+    "@ohif/extension-cornerstone": "workspace:*",
+    "@ohif/extension-default": "workspace:*",
+    "@iridia/extension-puente": "workspace:*",
+    "i18next": "19.9.2"
+  },
+  "devDependencies": {
+    "cross-env": "7.0.3"
+  },
+  "private": true
+}
